@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eder Proveedor - Streaming e Internet</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff4b2b, #ff416c);
+      color: white;
+      text-align: center;
+    }
+    header {
+      padding: 20px;
+      background: rgba(0,0,0,0.5);
+    }
+    h1 {
+      margin: 10px 0;
+    }
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      color: black;
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .card img {
+      max-width: 100%;
+      border-radius: 10px;
+    }
+    .card h2 {
+      margin: 10px 0;
+    }
+    .whatsapp-btn {
+      display: inline-block;
+      background: #25d366;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    footer {
+      margin: 20px 0;
+    }
+    #counter {
+      font-size: 18px;
+      font-weight: bold;
+    }
+    /* Botón de música flotante */
+    #music-control {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ff416c;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      font-size: 24px;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🔥 Bienvenido a Eder Proveedor 🔥</h1>
+    <p>Netflix, Tigo, WOM e Internet Ilimitado</p>
+  </header>
+
+  <section class="plans">
+    <div class="card">
+      <img src="images/netflix.jpg" alt="Netflix">
+      <h2>Netflix</h2>
+      <p>Precio: 12.500</p>
+      <a class="whatsapp-btn" href="https://wa.me/573507594335" target="_blank">Hablar con Eder Proveedor</a>
+    </div>
+    <div class="card">
+      <img src="images/tigo.jpg" alt="Tigo">
+      <h2>Plan Tigo</h2>
+      <p>Precio: 20.000</p>
+      <a class="whatsapp-btn" href="https://wa.me/573507594335" target="_blank">Hablar con Eder Proveedor</a>
+    </div>
+    <div class="card">
+      <img src="images/wom.jpg" alt="WOM">
+      <h2>Plan WOM</h2>
+      <p>Precio: 20.000</p>
+      <a class="whatsapp-btn" href="https://wa.me/573507594335" target="_blank">Hablar con Eder Proveedor</a>
+    </div>
+    <div class="card">
+      <img src="images/internet.jpg" alt="Internet Ilimitado">
+      <h2>Internet Ilimitado</h2>
+      <p>HTTP Custom</p>
+      <a class="whatsapp-btn" href="https://wa.me/573507594335" target="_blank">Hablar con Eder Proveedor</a>
+    </div>
+  </section>
+
+  <footer>
+    <p id="counter">Visitas: 0</p>
+    <p>© 2025 Eder Proveedor</p>
+  </footer>
+
+  <!-- Música -->
+  <audio id="bg-music" autoplay loop>
+    <source src="music/sample.mp3" type="audio/mpeg">
+  </audio>
+  <button id="music-control">⏸️</button>
+
+  <script>
+    // Contador de visitas usando localStorage
+    if(localStorage.getItem("visitas")){
+      let count = parseInt(localStorage.getItem("visitas")) + 1;
+      localStorage.setItem("visitas", count);
+      document.getElementById("counter").innerText = "Visitas: " + count;
+    } else {
+      localStorage.setItem("visitas", 1);
+      document.getElementById("counter").innerText = "Visitas: 1";
+    }
+
+    // Control de música
+    const music = document.getElementById("bg-music");
+    const control = document.getElementById("music-control");
+    control.addEventListener("click", () => {
+      if(music.paused){
+        music.play();
+        control.textContent = "⏸️";
+      } else {
+        music.pause();
+        control.textContent = "▶️";
+      }
+    });
+  </script>
+</body>
+</html>
